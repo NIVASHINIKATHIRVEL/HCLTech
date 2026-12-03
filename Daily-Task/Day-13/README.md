@@ -1,56 +1,51 @@
-# Day-13: Sales Analytics
+# Day-13: Subscription Calculator and Optional
 
 ## Objective
 
-Analyze 1,000 sample sales orders using Java Stream API and Collectors.
+Implement a subscription calculator using Java Date and Time API and refactor a null-heavy lookup service using Optional.
 
-## Reports implemented
+## Part 1: Date and Time API
 
-| No. | Report | Java Stream operation |
-|---|---|---|
-| 1 | Revenue by category | groupingBy() + summingDouble() |
-| 2 | Top 3 customers | groupingBy() + summingDouble() + sorted() + limit() |
-| 3 | Completed and non-completed orders | partitioningBy() |
-| 4 | Order count by status | groupingBy() + counting() |
-| 5 | Average basket size | averagingInt() |
-| 6 | Comma-separated product list | joining() |
-| 7 | CPU-heavy sequential vs parallel processing | mapToLong() + summingLong() |
+Implemented:
+
+1. Subscription expiry date using `LocalDate.plusMonths()`.
+2. Remaining days using `ChronoUnit.DAYS.between()`.
+3. Grace period end date using `LocalDate.plusDays()`.
+4. Subscription active-status checking.
+5. Grace-period checking.
+6. IST and UTC conversion using `ZonedDateTime`.
+
+## Part 2: Optional
+
+Implemented:
+
+1. Subscription lookup using `Optional<Subscription>`.
+2. Used `Optional.ofNullable()` for map lookup.
+3. Used `orElseThrow()` to throw a custom exception.
+4. Created `SubscriptionNotFoundException`.
+5. Avoided returning null from service methods.
 
 ## Important concepts
 
-### 1. groupingBy()
+| Concept | Purpose |
+|---|---|
+| LocalDate | Stores dates without time |
+| ZonedDateTime | Stores date, time, and timezone |
+| ZoneId | Identifies a timezone |
+| ChronoUnit.DAYS | Calculates the difference between dates |
+| plusMonths() | Calculates expiry date |
+| plusDays() | Calculates grace period |
+| Optional | Represents a possibly absent value |
+| ofNullable() | Converts a possibly null value into Optional |
+| orElseThrow() | Returns a value or throws an exception |
 
-Groups orders based on a property such as category or customer.
+## IST and UTC
 
-### 2. summingDouble()
-
-Calculates total revenue by adding the revenue of each order.
-
-### 3. partitioningBy()
-
-Divides orders into two groups based on a Boolean condition.
-
-### 4. averagingInt()
-
-Calculates the average quantity of products per order.
-
-### 5. joining()
-
-Combines product names into a single comma-separated string.
-
-### 6. Sequential vs Parallel Streams
-
-- Sequential streams process elements one after another.
-- Parallel streams divide work across multiple threads.
-- Parallel processing is not always faster. Performance depends on workload, hardware, and overhead.
-
-## Stream API best practices
-
-- Avoid modifying external collections inside stream operations.
-- Use Collectors for grouping, counting, summing, averaging, and joining.
-- Prefer method references when a lambda simply calls an existing method.
-- Use parallel streams only when they provide a measurable benefit.
+- IST timezone: Asia/Kolkata
+- UTC timezone: UTC
+- IST is 5 hours and 30 minutes ahead of UTC.
+- `withZoneSameInstant()` converts a date-time while preserving the actual instant.
 
 ## Conclusion
 
-Implemented sales analytics for 1,000 orders using Java Stream API. Generated category revenue, top customers, status reports, average basket size, and product summaries. Compared sequential and parallel processing for a CPU-intensive operation.
+Implemented subscription expiry calculations, remaining days, grace periods, and timezone conversions using java.time. Refactored the lookup service to use Optional and a custom exception instead of returning null.
