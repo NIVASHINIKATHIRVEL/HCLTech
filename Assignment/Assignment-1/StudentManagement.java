@@ -1,5 +1,4 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 public class StudentManagement {
     public static void main(String[] args) {
         List<Student> students = new ArrayList<>();
@@ -13,11 +12,25 @@ public class StudentManagement {
         students.add(new Student(108, "Sneha", 81.5));
         students.add(new Student(109, "Vijay", 90.0));
         students.add(new Student(110, "Anu", 78.5));
-        System.out.println("STUDENT DETAILS");
-        System.out.println("----------------------------");
-        for (Student student : students) {
-            System.out.println(student);
-        }
-        System.out.println("\nTotal Students: " + students.size());
+
+        // Predicate: Check whether student scored 50 or above
+        Predicate<Student> passed = student -> student.getMarks() >= 50;
+
+        // Function: Convert student details into a display string
+        Function<Student, String> display = student ->
+                "Student ID: " + student.getStudentId()
+                + ", Name: " + student.getName()
+                + ", Marks: " + student.getMarks();
+
+        // Consumer: Print the student details
+        Consumer<String> print = System.out::println;
+
+        System.out.println("STUDENTS WHO SCORED 50 OR ABOVE");
+        System.out.println("--------------------------------");
+
+        students.stream()
+                .filter(passed)
+                .map(display)
+                .forEach(print);
     }
 }
