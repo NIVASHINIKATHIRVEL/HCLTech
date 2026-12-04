@@ -36,4 +36,8 @@ A Java-based Student Record Application that stores and manages student informat
 javac Student.java StudentManagement.java StudentSearch.java
 java StudentManagement
 ```
+
 Project Status: Feature A Update
+
+
+Project Status: Completed Student Record Application
