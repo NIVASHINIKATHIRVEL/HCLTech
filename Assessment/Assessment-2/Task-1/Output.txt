@@ -1,0 +1,81 @@
+===== ALL STUDENT RECORDS =====
+101   Arun            IT           6        263.00     87.67     
+102   Priya           CSE          6        277.00     92.33     
+103   Kumar           ECE          6        203.00     67.67     
+104   Divya           IT           6        247.00     82.33     
+105   Rahul           CSE          6        233.00     77.67     
+106   Sneha           ECE          6        270.00     90.00     
+107   Vijay           IT           6        195.00     65.00     
+108   Anu             CSE          6        290.00     96.67     
+109   Karthik         ECE          6        225.00     75.00     
+110   Meena           IT           6        270.00     90.00     
+
+===== STUDENTS ABOVE 75% =====
+101   Arun            IT           6        263.00     87.67     
+102   Priya           CSE          6        277.00     92.33     
+104   Divya           IT           6        247.00     82.33     
+105   Rahul           CSE          6        233.00     77.67     
+106   Sneha           ECE          6        270.00     90.00     
+108   Anu             CSE          6        290.00     96.67     
+110   Meena           IT           6        270.00     90.00     
+
+Overall Average Percentage: 82.43%
+
+===== TOPPER =====
+108   Anu             CSE          6        290.00     96.67     
+
+===== DEPARTMENT-WISE STUDENTS =====
+
+Department: CSE
+102   Priya           CSE          6        277.00     92.33     
+105   Rahul           CSE          6        233.00     77.67     
+108   Anu             CSE          6        290.00     96.67     
+
+Department: ECE
+103   Kumar           ECE          6        203.00     67.67     
+106   Sneha           ECE          6        270.00     90.00     
+109   Karthik         ECE          6        225.00     75.00     
+
+Department: IT
+101   Arun            IT           6        263.00     87.67     
+104   Divya           IT           6        247.00     82.33     
+107   Vijay           IT           6        195.00     65.00     
+110   Meena           IT           6        270.00     90.00     
+
+===== SORTED BY TOTAL MARKS =====
+108   Anu             CSE          6        290.00     96.67     
+102   Priya           CSE          6        277.00     92.33     
+106   Sneha           ECE          6        270.00     90.00     
+110   Meena           IT           6        270.00     90.00     
+101   Arun            IT           6        263.00     87.67     
+104   Divya           IT           6        247.00     82.33     
+105   Rahul           CSE          6        233.00     77.67     
+109   Karthik         ECE          6        225.00     75.00     
+103   Kumar           ECE          6        203.00     67.67     
+107   Vijay           IT           6        195.00     65.00     
+
+===== SEARCH STUDENT =====
+105   Rahul           CSE          6        233.00     77.67     
+
+Subjects: [Java, Database, Operating Systems]
+
+===== GENERATING REPORT =====
+
+===== PERFORMANCE REPORT =====
+
+Department: CSE
+Total Students: 3
+Average Percentage: 88.89%
+Passed Students: 3
+
+Department: ECE
+Total Students: 3
+Average Percentage: 77.56%
+Passed Students: 3
+
+Department: IT
+Total Students: 4
+Average Percentage: 81.25%
+Passed Students: 4
+
+Report Generation Completed!
