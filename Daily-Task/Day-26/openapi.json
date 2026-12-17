@@ -1,0 +1,569 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "title" : "Books API",
+    "description" : "Create, search, update, and delete books and manage authors.",
+    "license" : {
+      "name" : "Educational use"
+    },
+    "version" : "1.0.0"
+  },
+  "servers" : [ {
+    "url" : "http://localhost",
+    "description" : "Generated server url"
+  } ],
+  "tags" : [ {
+    "name" : "Books",
+    "description" : "Create, search, update, and delete books"
+  } ],
+  "paths" : {
+    "/books/{id}" : {
+      "get" : {
+        "tags" : [ "Books" ],
+        "summary" : "Get a book by ID",
+        "operationId" : "getById",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Book returned",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BookResponse"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Book not found",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Books" ],
+        "summary" : "Replace a book",
+        "operationId" : "update",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BookRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "Book updated",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BookResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Invalid request",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Book not found",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "409" : {
+            "description" : "ISBN already exists",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Books" ],
+        "summary" : "Delete a book",
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "Book deleted"
+          },
+          "404" : {
+            "description" : "Book not found",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch" : {
+        "tags" : [ "Books" ],
+        "summary" : "Partially update a book",
+        "operationId" : "patch",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BookPatchRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "Book updated",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BookResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Invalid or empty update",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Book not found",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/books" : {
+      "get" : {
+        "tags" : [ "Books" ],
+        "summary" : "List books",
+        "description" : "Optionally filter books by title or author name.",
+        "operationId" : "getAll",
+        "parameters" : [ {
+          "name" : "title",
+          "in" : "query",
+          "description" : "Case-insensitive title filter",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "example" : "hobbit"
+        }, {
+          "name" : "author",
+          "in" : "query",
+          "description" : "Case-insensitive author filter",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "example" : "Tolkien"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Books returned",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/BookResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Malformed query parameters",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Books" ],
+        "summary" : "Create a book",
+        "description" : "Creates a book linked to an existing author.",
+        "operationId" : "create",
+        "parameters" : [ {
+          "name" : "authorId",
+          "in" : "query",
+          "description" : "Existing author identifier",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "example" : 1
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BookRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Book created",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BookResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Invalid request or ISBN",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblem"
+                },
+                "example" : {
+                  "type" : "about:blank",
+                  "title" : "Request validation failed",
+                  "status" : 400,
+                  "detail" : "One or more fields contain invalid values.",
+                  "instance" : "http://localhost:8080/books",
+                  "fieldErrors" : [ {
+                    "field" : "isbn",
+                    "message" : "ISBN must be a valid ISBN-10 or ISBN-13"
+                  } ]
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Author not found",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          },
+          "409" : {
+            "description" : "ISBN already exists",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/authors" : {
+      "post" : {
+        "tags" : [ "author-controller" ],
+        "summary" : "Create an author",
+        "description" : "Creates an author record for use when adding books.",
+        "operationId" : "createAuthor",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Author"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Author created",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Author"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Author name is required",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/authors/{id}/books" : {
+      "get" : {
+        "tags" : [ "author-controller" ],
+        "summary" : "List books by author",
+        "description" : "Returns book response DTOs for the specified author.",
+        "operationId" : "getBooksByAuthor",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Books returned",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/BookResponse"
+                  }
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Author not found",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "BookRequest" : {
+        "type" : "object",
+        "description" : "Book information supplied when creating or replacing a book",
+        "properties" : {
+          "title" : {
+            "type" : "string",
+            "description" : "Book title",
+            "example" : "The Hobbit",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "author" : {
+            "type" : "string",
+            "description" : "Author name",
+            "example" : "J. R. R. Tolkien",
+            "maxLength" : 120,
+            "minLength" : 0
+          },
+          "isbn" : {
+            "type" : "string",
+            "description" : "Valid ISBN-10 or ISBN-13",
+            "example" : "978-0-547-92822-7",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "author", "isbn", "title" ]
+      },
+      "ApiProblem" : {
+        "type" : "object",
+        "description" : "Problem Details response with optional request field errors",
+        "properties" : {
+          "type" : {
+            "type" : "string",
+            "format" : "uri",
+            "example" : "about:blank"
+          },
+          "title" : {
+            "type" : "string",
+            "example" : "Request validation failed"
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32",
+            "example" : 400
+          },
+          "detail" : {
+            "type" : "string",
+            "example" : "One or more fields contain invalid values."
+          },
+          "instance" : {
+            "type" : "string",
+            "format" : "uri",
+            "example" : "http://localhost:8080/books"
+          },
+          "fieldErrors" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/FieldErrorDetail"
+            }
+          }
+        }
+      },
+      "FieldErrorDetail" : {
+        "type" : "object",
+        "description" : "Validation error associated with one request field",
+        "properties" : {
+          "field" : {
+            "type" : "string",
+            "example" : "isbn"
+          },
+          "message" : {
+            "type" : "string",
+            "example" : "ISBN must be a valid ISBN-10 or ISBN-13"
+          }
+        }
+      },
+      "BookResponse" : {
+        "type" : "object",
+        "description" : "Book data returned by the API",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64",
+            "example" : 1
+          },
+          "title" : {
+            "type" : "string",
+            "example" : "The Hobbit"
+          },
+          "author" : {
+            "type" : "string",
+            "example" : "J. R. R. Tolkien"
+          },
+          "isbn" : {
+            "type" : "string",
+            "example" : "978-0-547-92822-7"
+          },
+          "authorId" : {
+            "type" : "integer",
+            "format" : "int64",
+            "example" : 1
+          }
+        }
+      },
+      "Author" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "BookPatchRequest" : {
+        "type" : "object",
+        "description" : "Optional fields to update on an existing book",
+        "properties" : {
+          "title" : {
+            "type" : "string",
+            "example" : "The Hobbit: Illustrated Edition",
+            "maxLength" : 200,
+            "minLength" : 0,
+            "pattern" : ".*\\S.*"
+          },
+          "author" : {
+            "type" : "string",
+            "example" : "J. R. R. Tolkien",
+            "maxLength" : 120,
+            "minLength" : 0,
+            "pattern" : ".*\\S.*"
+          },
+          "isbn" : {
+            "type" : "string",
+            "example" : "978-0-547-92822-7",
+            "pattern" : ".*\\S.*"
+          }
+        }
+      }
+    }
+  }
+}
