@@ -681,3 +681,65 @@ A user story is considered **Done** when:
 ## 📄 License
 
 This project is developed for academic and educational purposes.
+
+
+
+
+Fleet-and-Driver-Management-System/
+|- README.md
+|- AI-USAGE.md
+|- pom.xml
+|- .gitignore
+|
+|- database/
+|  |- schema.sql
+|  |- seed.sql
+|
+|- docs/
+|  |- architecture.md
+|  |- er-diagram.md
+|  |- requirements.md
+|  |- user-stories.md
+|
+|
+|- fleet-management/
+   |- pom.xml
+   |- mvnw
+   |- mvnw.cmd
+   |- HELP.md
+   |- .gitignore
+   |- .gitattributes
+   |
+   |- .mvn/wrapper/
+   |  |- maven-wrapper.properties
+   |
+   |- src/
+      |- main/
+      |  |- java/com/fleet/management/
+      |  |  |- FleetManagementApplication.java
+            |- builder/
+            |- config/
+            |- controller/
+            |- dto
+               |-request/
+               |- response/
+            |- entity/
+            |- enums/
+            |- exception/
+            |- factory/
+            |- mapper/
+            |- repository/
+            |- scheduler/
+            |- service/
+            |- strategy/
+      |  |- resources/
+            |- db/migration/
+      |     |- application.properties
+            |- static/
+            |- template/
+      |- test/
+         |- java/com/fleet/management/
+            |- FleetManagementApplicationTests.java
+
+
+   
