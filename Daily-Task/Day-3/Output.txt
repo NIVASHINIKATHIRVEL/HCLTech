@@ -1,0 +1,54 @@
+Environment: not configured
+Enter your 4-digit PIN: 1234
+Login successful.
+
+===== ATM SIMULATOR =====
+1. Check Balance
+2. Deposit
+3. Withdraw
+4. Mini Statement
+5. Exit
+Enter your choice: 1
+Balance: Rs. 5000.00
+
+===== ATM SIMULATOR =====
+1. Check Balance
+2. Deposit
+3. Withdraw
+4. Mini Statement
+5. Exit
+Enter your choice: 2
+Enter deposit amount: 2000
+Deposit successful.
+
+===== ATM SIMULATOR =====
+1. Check Balance
+2. Deposit
+3. Withdraw
+4. Mini Statement
+5. Exit
+Enter your choice: 3
+Enter withdrawal amount: 1000
+Please collect your cash.
+
+===== ATM SIMULATOR =====
+1. Check Balance
+2. Deposit
+3. Withdraw
+4. Mini Statement
+5. Exit
+Enter your choice: 4
+
+===== MINI STATEMENT =====
+Deposit: +Rs. 2000.00
+Withdrawal: -Rs. 1000.00
+Current Balance: Rs. 6000.00
+
+===== ATM SIMULATOR =====
+1. Check Balance
+2. Deposit
+3. Withdraw
+4. Mini Statement
+5. Exit
+Enter your choice: 5
+Thank you for using the ATM.
