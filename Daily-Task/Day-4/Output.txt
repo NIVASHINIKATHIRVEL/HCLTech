@@ -1,0 +1,17 @@
+Account: ACC1001
+Holder: Nivashini
+Balance: 1000.00
+
+Deposit successful.
+
+Account: ACC1001
+Holder: Nivashini
+Balance: 1500.00
+
+Withdrawal rejected: Insufficient balance.
+
+Account: ACC1001
+Holder: Nivashini
+Balance: 1500.00
+
+Total accounts created: 1
